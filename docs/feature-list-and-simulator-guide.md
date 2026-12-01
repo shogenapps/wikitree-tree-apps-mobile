@@ -19,6 +19,8 @@ move to WikiTree, and for WikiTree to publish it in the App Store and Google Pla
   sheets.
 - Wide charts (Fan Chart, Dynamic Tree, Timeline, Super Tree and others) turn to landscape on
   phones. A switch in the ⋮ menu turns this off. iPads are left free to rotate.
+- **Tablets:** a Tree App's settings dock in a column beside the chart (below it in portrait),
+  reports flow into two columns, and Share, Print and Saved people are buttons on the bar.
 - Light and dark mode follow the phone's setting.
 
 **People**
@@ -27,6 +29,12 @@ move to WikiTree, and for WikiTree to publish it in the App Store and Google Pla
 - Long-press any person for a menu: open in a Tree App, view the profile, save, share the profile
   link, copy the ID, remove.
 - Name suggestions from your watchlist while you type.
+- **Voice search:** tap the microphone and say a name, such as "John Smith, born 1850 in
+  Yorkshire". The phone's own speech recognition hears it; the app reads the years and place
+  and spells names the way your watchlist and Saved people do. Touch and hold the microphone to
+  choose the language.
+- **Ask Genie:** a box on the start screen asks Genie, the WikiTree Browser Extension's assistant,
+  a question about the person on the start screen.
 - **Anniversaries:** people on your watchlist born or died on this day, an optional 8 AM daily
   notification, and a home-screen widget.
 - Home-screen quick actions (long-press the app icon): recent people and Change person.
@@ -37,6 +45,9 @@ move to WikiTree, and for WikiTree to publish it in the App Store and Google Pla
 - **Open this page in browser** (⋮ menu, or the bar on tablets): the same chart in the phone's default browser (Safari, Firefox, Chrome), so the WikiTree Browser Extension can be used on it. The browser has its own WikiTree login.
 - Profiles and other wikitree.com pages open in a sheet over the app, already logged in. Other
   sites open in a Safari sheet. Closing it returns you to the chart.
+- **The WikiTree Browser Extension** runs on the pages in that sheet, with a WBE menu for its
+  settings, Notes, Clipboard and other tools. Genie and the AI features work with the member's own
+  API key; the app asks before sending anything to an AI provider. See `docs/wbe.md`.
 - **Listen to biography:** reads a profile's biography aloud, with pause and stop.
 
 **Other**
@@ -90,6 +101,8 @@ Simulator; the app itself runs on iOS 16 and later.
 - **Not in the stores yet.** Still to do: WikiTree developer accounts with Apple and Google, the
   final app ID (now `org.wikitree.treeapps`), and a private release signing key.
 - **Translations** of the app's own words (German, Dutch, French, Swedish, Spanish, Italian) are
-  in review (pull request #2) and not in this build. They are machine-made and need checking by
-  native speakers.
+  in the app, following the phone's language. They are machine-made and need checking by native
+  speakers (see `docs/translations.md`).
+- **WBE** comes from its preview release, and a few of its features (Duplicates, Gold Standard,
+  Backup and Restore) are not in the app yet; see `docs/wbe.md`.
 - On Android, a test build can be installed from the repository's **Android test build** release.

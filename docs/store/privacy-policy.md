@@ -1,7 +1,7 @@
 # Privacy policy: WikiTree Tree Apps (mobile app)
 
-> **Draft for WikiTree to review.** It describes what the app's code does as of commit db6739c
-> (November 2026). Items in **[brackets]** need WikiTree's decision. Once agreed, host it as a public web
+> **Draft for WikiTree to review.** It describes what the app's code does as of commit 5eb44a4
+> (22 November 2026). Items in **[brackets]** need WikiTree's decision. Once agreed, host it as a public web
 > page (both stores need a URL) and link WikiTree's own privacy policy from it.
 
 _Last updated: [date of publication]_
@@ -15,11 +15,14 @@ covered by the [WikiTree Privacy Policy](https://www.wikitree.com/wiki/Help:Priv
 
 - The app has **no ads, no analytics, no crash reporting and no tracking**, and it contains no
   third-party SDKs.
-- Everything the app sends goes to **WikiTree** (www.wikitree.com and api.wikitree.com), and only to
-  show you what you asked for. The one exception is optional: if you give the Browser Extension your
-  own AI key, what you ask its AI goes to that AI provider (see below).
+- Everything the app sends goes to **WikiTree** (www.wikitree.com and its other servers), and only to
+  show you what you asked for. Two exceptions, both your choice: if you give the Browser Extension your
+  own AI key, what you ask its AI goes to that AI provider, and voice search uses your phone's own speech
+  recognition (see below).
 - Your **WikiTree password is never stored** by the app.
-- Your **Saved people, Recent people and the copy of your watchlist stay on your phone.**
+- Your **Saved people, Recent people, the copy of your watchlist, the Browser Extension's settings and
+  any AI key stay on your phone.** Your AI key and the extension's settings are left out of phone
+  backups.
 
 ## What the app sends to WikiTree
 
@@ -49,6 +52,24 @@ permission the first time it sends anything to each provider. Nothing goes throu
 the provider's own terms and privacy policy apply. Your key is kept on your phone with WBE's other
 settings. To stop, remove your key.
 
+**Ask Genie** on the start screen opens Genie on a WikiTree page and asks it your question. Without an AI
+key, Genie answers from WikiTree itself; with one, the paragraph above applies.
+
+The Browser Extension's other tools work on the WikiTree pages you open. Some fetch data from WikiTree's
+servers, and a few use public services, such as OpenStreetMap to look up a place. Its settings are not
+synced with the Browser Extension on your computer.
+
+## Voice search
+
+The microphone beside the name search lets you say a name, such as "John Smith, born 1850 in
+Yorkshire". The app uses your phone's own speech recognition: on Android the system's speech
+recognition screen (Google's on most phones), which records and recognises your speech itself and gives
+the app only the text; on iPhone Apple's speech recognition, on the phone where your phone supports it and
+otherwise Apple's speech service. To help it spell names, the app gives it up to 100 names from your
+watchlist, Saved and Recent people. The text goes into the search box for you to check; the app keeps no
+recording. Google's or Apple's own privacy terms apply to their speech recognition. Your phone asks for
+permission to use the microphone the first time (iPhone), or the speech recognition screen does (Android).
+
 ## What the app keeps on your phone
 
 | What | Where | How to remove it |
@@ -56,11 +77,14 @@ settings. To stop, remove your key.
 | Saved (starred) and Recent people: WikiTree IDs, names and dates | App storage | Remove them in the app, or clear the app's data / delete the app |
 | Your WikiTree watchlist (names, IDs, birth and death dates and places), if you are logged in | App storage, shared with the app's home-screen widget | Log out, clear the app's data, or delete the app |
 | WikiTree login cookies and the web view's cache | The phone's web view storage | Log out from the ⋮ menu, or delete the app |
-| Settings (last person and Tree App, folded sections, landscape choice, Anniversaries reminder on or off) | App storage | Delete the app |
+| Settings (last person and Tree App, folded sections, landscape choice, Anniversaries reminder on or off, voice search language) | App storage | Delete the app |
+| The Browser Extension's settings, notes and clipboard, and your AI key if you entered one | App storage | Change them in the extension's settings (remove the key in its AI Settings), clear the app's data, or delete the app |
 | A picture of a chart you choose to share | Temporary cache, replaced each time | Cleared by the system |
 
-On Android, the system's own backup (if you have it switched on) may include the app's settings and lists
-in your Google account backup. Nothing is sent to us.
+If you have your phone's backup switched on (Google backup on Android, iCloud or computer backup on
+iPhone), it may include the app's settings and lists. That backup is yours; nothing is sent to us. The
+Browser Extension's settings and your AI key are left out of backups and are not moved to a new phone,
+so after restoring or changing phones you enter them again.
 
 ## Features that use your phone
 
@@ -69,7 +93,8 @@ in your Google account backup. Nothing is sent to us.
   or in your phone's settings.
 - **Share, Print and Save as PDF** use your phone's own share sheet and print service. Nothing is sent
   anywhere unless you choose a destination.
-- The app does **not** use your location, contacts, camera, microphone or photos.
+- **Voice search** uses the microphone only while you are using it (see above).
+- The app does **not** use your location, contacts, camera or photos.
 
 ## Children
 
