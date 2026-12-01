@@ -21,7 +21,8 @@ covered by the [WikiTree Privacy Policy](https://www.wikitree.com/wiki/Help:Priv
   recognition (see below).
 - Your **WikiTree password is never stored** by the app.
 - Your **Saved people, Recent people, the copy of your watchlist, the Browser Extension's settings and
-  any AI key stay on your phone** (and in your phone's own backup, if you have backups switched on).
+  any AI key stay on your phone.** Your AI key and the extension's settings are left out of phone
+  backups.
 
 ## What the app sends to WikiTree
 
@@ -81,8 +82,9 @@ permission to use the microphone the first time (iPhone), or the speech recognit
 | A picture of a chart you choose to share | Temporary cache, replaced each time | Cleared by the system |
 
 If you have your phone's backup switched on (Google backup on Android, iCloud or computer backup on
-iPhone), it may include the app's settings and lists, the Browser Extension's settings and your AI key.
-That backup is yours; nothing is sent to us.
+iPhone), it may include the app's settings and lists. That backup is yours; nothing is sent to us. The
+Browser Extension's settings and your AI key are left out of backups and are not moved to a new phone,
+so after restoring or changing phones you enter them again.
 
 ## Features that use your phone
 

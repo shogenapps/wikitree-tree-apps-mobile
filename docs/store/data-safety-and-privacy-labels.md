@@ -17,7 +17,7 @@ wikitree.com counts as data "the developer collects".
 | Biography read aloud | No (on-device TTS) | | No |
 | Voice search (microphone beside the name search; `VoiceSearch.kt`, `VoiceSearch.swift`) | Android: the app opens the phone's own speech recognition screen (Google's on most phones), which records and recognises the speech itself; the app gets back only the text, and has no microphone permission. iPhone: Apple's Speech framework, on the device when the phone supports it, otherwise Apple's speech service. Both get up to 100 names from the member's watchlist, Saved and Recent people as spelling hints (Android 13 and later, and iPhone) | Google's or Apple's speech recognition, never WikiTree or the app's makers | The recognised text goes into the search box; no audio is kept. The chosen recognition language is a setting |
 | Ask Genie (start screen) | The question goes to Genie in WBE on a wikitree.com page sheet; Genie searches WikiTree. It reaches an AI provider only through the WBE AI row below | wikitree.com (and the AI provider, if the member set one up) | No, beyond WBE's own settings |
-| WBE settings (`Wbe.kt`, `Wbe.swift`), including the member's AI key if they enter one | No sync. On the phone only | | SharedPreferences `wbe_sync`/`wbe_local` / `Application Support/wbe/*.json`. **Both are in the phone's own backup** (Android Auto Backup is on, `allowBackup="true"` with no exclusion rules; iCloud/computer backups include Application Support) |
+| WBE settings (`Wbe.kt`, `Wbe.swift`), including the member's AI key if they enter one | No sync. On the phone only | | SharedPreferences `wbe_sync`/`wbe_local` / `Application Support/wbe/*.json`. **Kept out of phone backups**: Android excludes `wbe_sync` and `wbe_local` from Auto Backup and device transfer (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`); iPhone marks `Application Support/wbe/` as excluded from iCloud and computer backups |
 | Notifications | Local only, no push service | | |
 | Location, contacts, photos, camera | Not used. Microphone only for voice search, above | | |
 | WBE AI features (optional, member's own API key): the question and details from the WikiTree pages used (names, dates, places of people) | Yes, HTTPS, only after the member allows each provider once | The AI provider the member chose (OpenAI, Google, Anthropic, Perplexity, xAI, Ollama) | The key and WBE settings, on the phone |
@@ -85,10 +85,11 @@ developer. If the app were ever published by someone other than WikiTree, the sa
 permission), so nothing is declared. The spelling hints it passes to the recogniser are names from the
 member's own lists, handed on the phone to a system app the member chose to use.
 
-**Backups:** Android Auto Backup is on with no exclusions, so the app's settings, Saved and Recent people,
-the watchlist copy and WBE's settings (with any AI key) can be in the member's Google backup. That backup
-is the member's own and end-to-end encrypted, so Play does not count it as collection. It does contradict
-"stays on your phone" for the AI key, so see the code change suggested in `README.md`.
+**Backups:** Android Auto Backup is on, so the app's settings, Saved and Recent people and the watchlist
+copy can be in the member's Google backup. That backup is the member's own and end-to-end encrypted, so
+Play does not count it as collection. WBE's settings, which can hold the member's AI key, are excluded
+from backups and from moving to a new phone on both platforms, so the key really stays on the phone.
+After a restore or a new phone the member enters the key and WBE settings again.
 
 ### Other Play declarations
 

@@ -430,6 +430,12 @@ final class Wbe: NSObject, WKScriptMessageHandlerWithReply, WKURLSchemeHandler {
             let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
                 .appendingPathComponent("wbe", isDirectory: true)
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            // WBE's settings can hold the member's own AI key, so keep them out of iCloud and
+            // computer backups: they stay on this phone only.
+            var folder = dir
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? folder.setResourceValues(values)
             file = dir.appendingPathComponent("\(name).json")
             if let data = try? Data(contentsOf: file),
                let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {

@@ -52,7 +52,8 @@ To try a WBE build from your own machine without a release:
   settings page (laid out for a 780 px popup) fit a phone.
 - **Host calls** arrive over a web message listener that only `https://www.wikitree.com` can use:
   `storage.get`, `storage.set`, `storage.remove` and `storage.clear` (areas `sync` and `local`, kept in
-  SharedPreferences and shared by every web view), `openOptions` (WBE's settings in a new sheet),
+  SharedPreferences and shared by every web view, and left out of backups and device transfer because
+  they can hold the member's AI key), `openOptions` (WBE's settings in a new sheet),
   `openUrl` (wikitree.com in a new sheet, other sites in the browser) and `net.fetch` (WBE's AI
   requests, see below).
 - **Changes.** When a page changes a setting, every other open WBE page gets a `storageChanged`
@@ -88,7 +89,8 @@ with a `load` event after. That is how Genie (`wbe-genie.js`), the edit page hel
 
 - Host calls come over a `WKScriptMessageHandlerWithReply` named `wbeNative`, in the page's world,
   accepted only from `https://www.wikitree.com` and `wbe-app:` frames.
-- Settings live in `Application Support/wbe/sync.json` and `local.json`.
+- Settings live in `Application Support/wbe/sync.json` and `local.json`. The folder is excluded from
+  iCloud and computer backups, because it can hold the member's AI key.
 - The page sheet has a **WBE** menu with the same items as on Android, reloads the page after the
   settings sheet changed something, and leaves the person's name out of the bar on a profile.
 

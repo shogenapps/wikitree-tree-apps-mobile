@@ -57,10 +57,6 @@ search, tablet layout, seven languages).
 - Add `ITSAppUsesNonExemptEncryption = NO` to the iOS Info.plist.
 - Real version numbers (Android `versionName` is `0.1.<CI run>`, iOS `MARKETING_VERSION` 0.1).
 - Check the Play target API level required at submission time (the app targets 35).
-- Optional: keep WBE's settings (which can hold the member's AI key) out of phone backups. Android: a
-  `dataExtractionRules` / `fullBackupContent` file excluding the `wbe_sync` and `wbe_local` preferences;
-  iPhone: mark `Application Support/wbe/` as excluded from backup. Until then the privacy policy says
-  backups may include them.
 - The WBE build the app ships with comes from WBE's preview release (`shared/wbe.lock`). Lock the build
   you test for submission, and check its features and hosts against `data-safety-and-privacy-labels.md`.
 - Host `assetlinks.json` and `apple-app-site-association` on wikitree.com (see `docs/wikitree-link-setup.md`)
